@@ -4,12 +4,13 @@ const json = async (response) => {
   const body = isJson ? await response.json() : null;
   if (response.ok && isJson) return body;
   const message = response.status === 404 || !isJson
-    ? "Live availability is temporarily unavailable. Please try again later or contact us to plan your stay."
+    ? ""
     : body?.message || "Booking request failed";
+  if (!message) throw Object.assign(new Error("Booking service unavailable"), { code: "BOOKING_UNAVAILABLE", status: response.status });
   throw Object.assign(new Error(message), { code: body?.code, details: body?.details, status: response.status });
 };
 const request = (url, options) => fetch(url, options).then(json).catch((error) => {
-  if (error instanceof TypeError || error instanceof SyntaxError || error.name === "NetworkError") throw new Error("Live availability is temporarily unavailable. Please try again later or contact us to plan your stay.");
+  if (error instanceof TypeError || error instanceof SyntaxError || error.name === "NetworkError") throw Object.assign(new Error("Booking service unavailable"), { code: "BOOKING_UNAVAILABLE" });
   throw error;
 });
 export const bookingApi = {

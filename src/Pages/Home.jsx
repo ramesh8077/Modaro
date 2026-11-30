@@ -286,11 +286,11 @@ const editorialStories = [
   { category: "DINING", title: "Gather around the table", text: "The villa’s dining room gives family and friends a comfortable place to share meals and spend time together.", image: homePhotoSets.editorial[0], to: "/the-villa#bar-dining", action: "Explore Dining" },
   { category: "POOL & GARDENS", title: "Take time by the pool", text: "Enjoy a refreshing dip, unwind beside the pool or spend a slow afternoon in the landscaped gardens.", image: homePhotoSets.editorial[1], to: "/the-villa#outdoors", action: "Explore Pool & Gardens" },
   { category: "PICKLEBALL", title: "Play a game together", text: "Enjoy a friendly game on the outdoor pickleball court, with the villa gardens all around.", image: homePhotoSets.editorial[2], to: "/the-villa#outdoors", action: "Explore Pickleball" },
-  { category: "CELEBRATIONS", title: "A private setting to celebrate", text: "Bring family & friends together near Mohand Forest for birthdays, anniversaries & private gatherings.", image: homePhotoSets.editorial[3], to: "/booking", action: "Plan A Celebration" },
+  { category: "CELEBRATIONS", title: "A private setting to celebrate", text: "Bring family & friends together in Herbertpur, Vikasnagar for birthdays, anniversaries & private gatherings.", image: homePhotoSets.editorial[3], to: "/booking", action: "Plan A Celebration" },
 ];
 
 const browseTiles = [
-  { title: "Mohand Forest", subtitle: "A private escape near the expressway", image: homePhotoSets.browse[0], to: "/the-villa" },
+  { title: "Herbertpur", subtitle: "A private escape in Vikasnagar", image: homePhotoSets.browse[0], to: "/the-villa" },
   { title: "Pool & gardens", subtitle: "Space to slow down outdoors", image: homePhotoSets.browse[1], to: "/the-villa#outdoors" },
   { title: "Time Together", subtitle: "Gather for the moments that matter", image: homePhotoSets.browse[2], to: "/booking" },
   { title: "A little play", subtitle: "Discover the villa experiences", image: homePhotoSets.browse[3], to: "/the-villa#outdoors" },
@@ -511,7 +511,7 @@ function VillaAtAGlance() {
     <section aria-labelledby="villa-glance-heading" className="bg-[#171a18] px-4 py-12 text-[#f4f0e8] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <Reveal variant="soft" className="mx-auto grid max-w-[1440px] overflow-hidden border border-[#c7a86a]/40 bg-[#202522] shadow-[0_28px_80px_-42px_rgba(0,0,0,.8)] lg:grid-cols-[1.35fr_.65fr]">
         <div className="p-6 sm:p-9 lg:p-12">
-          <h2 id="villa-glance-heading" className="mt-3 max-w-2xl font-display text-4xl text-[#b8892c] sm:text-5xl">A Private Three-Bedroom Villa Near Mohand Forest</h2>
+          <h2 id="villa-glance-heading" className="mt-3 max-w-2xl font-display text-4xl text-[#b8892c] sm:text-5xl">A Private Three-Bedroom Villa in Herbertpur</h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#f4f0e8]/75 sm:text-base">Enjoy a private pool, landscaped gardens and room for family and friends, with three bedrooms and space for up to six adults and three children.</p>
 
           <div className="mt-7 border-t border-white/15">

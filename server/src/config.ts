@@ -30,6 +30,11 @@ export const config = {
   webhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || '',
   emailKey: process.env.RESEND_API_KEY || '',
   emailFrom: process.env.EMAIL_FROM || '',
+  smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
+  smtpPort: Number(process.env.SMTP_PORT || 587),
+  smtpUser: process.env.SMTP_USER || '',
+  smtpPass: process.env.SMTP_PASS || '',
+  enquiryEmail: process.env.ENQUIRY_EMAIL || 'modarotheluxuryvilla@gmail.com',
 };
 if (config.razorKey && !config.razorKey.startsWith('rzp_test_')) throw new Error('Only Razorpay test keys are supported in this release');
 if (!Number.isFinite(config.holdMs) || config.holdMs < 60_000 || config.holdMs > 30 * 60_000) throw new Error('HOLD_MINUTES must be 1–30');

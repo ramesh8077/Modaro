@@ -2,16 +2,25 @@
 // Dark band with promise of exclusive rates and first-look availability
 
 import { useState } from "react";
+import { submitEnquiry } from "../services/enquiryService";
 
 export default function NewsletterBand() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (email.trim()) {
-      // In production, wire this to an email service
+    if (!email.trim()) return;
+    setBusy(true); setError("");
+    try {
+      await submitEnquiry({ kind: "newsletter", email: email.trim(), message: "Newsletter subscription request" });
       setSubmitted(true);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -64,12 +73,14 @@ export default function NewsletterBand() {
               />
               <button
                 type="submit"
-                className="btn bg-brass text-charcoal hover:bg-ivory min-h-[44px] shrink-0 tracking-widest text-xs"
+                disabled={busy}
+                className="btn bg-brass text-charcoal hover:bg-ivory min-h-[44px] shrink-0 tracking-widest text-xs disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Subscribe
+                {busy ? "Sending..." : "Subscribe"}
               </button>
             </form>
           )}
+          {error && <p role="alert" className="mt-4 text-sm text-brass">{error}</p>}
 
           <p className="mt-4 text-[11px] text-ivory/30 tracking-[0.15em]">
             No spam. Unsubscribe any time. We respect your privacy.

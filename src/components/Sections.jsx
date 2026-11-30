@@ -34,11 +34,11 @@ export function Story() {
     <section aria-labelledby="brand-story-heading" className="w-full overflow-hidden border-0 bg-ivory py-8 text-charcoal" style={{ border: "none", boxShadow: "none" }}>
       <div className="grid w-full grid-cols-1 items-stretch bg-ivory lg:grid-cols-[1fr_1fr]">
         <div className="relative min-w-0 min-h-[340px] w-full overflow-hidden sm:min-h-[440px] lg:min-h-[620px]">
-          <Img img={{ ...site.images.story, alt: "Tree-lined arrival to Villa Modaro near Mohand Forest" }} className="absolute inset-0 size-full object-cover" />
+          <Img img={{ ...site.images.story, alt: "Arrival to MODARO on Simla Bypass Road" }} className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal/45 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 border border-white/35 bg-forest/90 px-4 py-3 text-ivory backdrop-blur-sm sm:bottom-6 sm:left-6 sm:px-5">
             <p className="text-[9px] uppercase tracking-[0.22em] text-brass">A PRIVATE RETREAT</p>
-            <p className="mt-1 font-display text-lg">Near Mohand Forest</p>
+            <p className="mt-1 font-display text-lg">Herbertpur, Vikasnagar</p>
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export function Story() {
             Villa Modaro is an oasis of celebration and calm, designed for those who seek both joy and rejuvenation. Every occasion finds its perfect setting: a quiet escape with friends and family, intimate anniversaries, birthdays, family gatherings, poolside relaxation or parties.
           </p>
           <p className="mt-3 max-w-2xl text-base font-medium leading-7 text-white/90 sm:text-[18px] sm:leading-8">
-            Surrounded by lush gardens, vibrant plants and the pristine Himalayan air near Mohand Forest, the villa blends nature with lifestyle. Enjoy pickleball, refreshing dips in the pool and serene walks through landscaped greenery, all while staying effortlessly connected on the Balupur–Paonta Sahib Expressway. Villa Modaro is where accessibility meets exclusivity, a retreat for discerning travellers who value celebration, connection and the beauty of the outdoors.
+            Surrounded by lush gardens and vibrant plants, the villa blends nature with lifestyle. Enjoy pickleball, refreshing dips in the pool and serene walks through landscaped greenery, with easy road access from Simla Bypass Road in Herbertpur, Vikasnagar. Villa Modaro is where accessibility meets exclusivity, a retreat for discerning travellers who value celebration, connection and the beauty of the outdoors.
           </p>
           <div className="mt-6 grid grid-cols-3 border-y border-white/25 py-4 sm:max-w-xl">
             <div className="pr-3"><p className="font-display text-lg leading-none text-white sm:text-xl">Private</p><p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-white/90 sm:text-xs">Villa stay</p></div>
@@ -282,8 +282,8 @@ export function GalleryMasonry({ items, title }) {
 // ============================================================
 export function Location() {
   const distances = [
-    { number: "01", label: "Easy to reach", sub: "Balupur–Paonta Sahib Expressway" },
-    { number: "02", label: "Close to nature", sub: "Mohand Forest nearby" },
+    { number: "01", label: "Easy to reach", sub: "Simla Bypass Road" },
+    { number: "02", label: "Close to nature", sub: "Herbertpur, Vikasnagar" },
     { number: "03", label: "Room to retreat", sub: "A peaceful setting set apart" },
   ];
 
@@ -298,12 +298,12 @@ export function Location() {
 
         <div className="grid gap-9 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-14">
           <div className="relative min-h-[360px] overflow-hidden sm:min-h-[480px] lg:min-h-[620px]">
-            <Img img={{ ...site.images.story, alt: "Villa Modaro grounds near the Balupur–Paonta Sahib Expressway" }} eager className="absolute inset-0 size-full object-cover" />
+            <Img img={{ ...site.images.story, alt: "MODARO on Simla Bypass Road, Herbertpur" }} eager className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent" aria-hidden="true" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 border-t border-white/60 pt-4 text-white sm:bottom-8 sm:left-8 sm:right-8">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-white/75">A quiet place, within reach</p>
-                <p className="mt-1 font-display text-2xl sm:text-3xl">Near Mohand Forest</p>
+                <p className="mt-1 font-display text-2xl sm:text-3xl">Herbertpur, Vikasnagar</p>
               </div>
               <span className="font-display text-4xl text-white/80" aria-hidden="true">M.</span>
             </div>
@@ -313,9 +313,9 @@ export function Location() {
             <span className="gold-rule-left mb-6" />
             <h2 id="location-heading" className="h2 max-w-xl !text-[clamp(2.6rem,5vw,5rem)]">A little away.<br />Easy to find.</h2>
             <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-charcoal/70 sm:text-base">
-              Villa Modaro sits along the Balupur–Paonta Sahib Expressway, near
-              Mohand Forest. Reach us by road, then settle into a secluded setting
-              for stays, celebrations and time together.
+              MODARO is located on Simla Bypass Road in Herbertpur, Vikasnagar,
+              District Dehradun, Uttarakhand 248142. Reach us by road and settle
+              into a secluded setting for stays, celebrations and time together.
             </p>
 
             <div className="mt-8 border-y border-charcoal/15">
@@ -330,7 +330,7 @@ export function Location() {
               ))}
             </div>
 
-            <p className="mt-6 text-xs uppercase leading-6 tracking-[0.13em] text-charcoal/55">Balupur–Paonta Sahib Expressway<br />Near Mohand Forest Trail</p>
+            <p className="mt-6 text-xs uppercase leading-6 tracking-[0.13em] text-charcoal/55">Simla Bypass Road, Herbertpur<br />Vikasnagar, Dehradun, Uttarakhand 248142</p>
             <a href="/booking" className="btn mt-7 border border-charcoal hover:bg-charcoal hover:text-ivory">Ask about availability</a>
           </div>
         </div>

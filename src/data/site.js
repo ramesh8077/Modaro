@@ -11,7 +11,7 @@ export const site = {
   tagline: "An Oasis of Celebration & Calm",
   conceptImagery: false,
   contact: {
-    email: "stay@villamodaro.com", // client-provided placeholder; replace if the final address changes
+    email: "modarotheluxuryvilla@gmail.com",
     phone: "",    // verified phone -> shown in footer
     whatsapp: "", // full https://wa.me/... URL, only when verified
     instagram: "",
@@ -31,7 +31,7 @@ export const site = {
   },
   chapters: [
     { title: "Celebrate", text: "Bring friends and family together for birthdays, intimate anniversaries and gatherings in a private setting made for sharing life's milestones.", img: img("Guests gathered for a celebration", "center", 1400, 1000) },
-    { title: "Unwind", text: "Spend a slow afternoon by the plunge pool, wander the landscaped gardens or enjoy a quiet getaway near Mohand Forest.", img: img("The pool in afternoon light", "center", 1400, 1000) },
+    { title: "Unwind", text: "Spend a slow afternoon by the plunge pool, wander the landscaped gardens or enjoy a quiet getaway in Herbertpur, Vikasnagar.", img: img("The pool in afternoon light", "center", 1400, 1000) },
     { title: "Reconnect", text: "Three bedrooms, a lounge and bar, a drawing-cum-dining room and kitchen make space for six guests plus kids to reconnect &enjoy time together.", img: img("Garden path among greenery", "center", 1400, 1000) },
   ],
   experiences: [
@@ -52,7 +52,7 @@ export const site = {
   ],
   meta: {
     title: "Villa Modaro — Luxury Stay in Uttarakhand",
-    description: "Book Villa Modaro — an oasis of celebration & calm near Mohand Forest. Pool, pickleball, bonfire, live bar & bespoke celebrations.",
+    description: "Book Villa Modaro — an oasis of celebration & calm in Herbertpur, Vikasnagar. Pool, pickleball, bonfire, live bar & bespoke celebrations.",
   },
 };
 
@@ -62,7 +62,7 @@ const si = (alt, focus = "center", w = 1600, h = 1066, caption) => ({ src: "", a
 export const storyPage = {
   meta: {
     title: "Our Story · Villa Modaro",
-    description: "Discover how a wish to gather during the lockdown years led to Villa Modaro, a private retreat found along the Balupur–Paonta Sahib Expressway near Mohand Forest.",
+    description: "Discover how a wish to gather during the lockdown years led to Villa Modaro, a private retreat at MODARO, Simla Bypass Road, Herbertpur, Vikasnagar, Dehradun, Uttarakhand 248142.",
   },
   hero: si("Greenery surrounding Villa Modaro", "center 55%", 2000, 1300),
   longing: {
@@ -71,7 +71,7 @@ export const storyPage = {
   },
   discovery: {
     title: "A place for the possibility.",
-    text: "In 2020, a parcel of land was discovered along the Balupur–Paonta Sahib Expressway. It offered a rare balance: close to the road, yet set apart, near Mohand Forest and wrapped in greenery. It was not yet a villa. It was a possibility, and it held the promise of the place we had been imagining.",
+    text: "In 2020, a parcel of land was discovered on Simla Bypass Road in Herbertpur, Vikasnagar. It offered a rare balance: close to the road, yet set apart and wrapped in greenery. It was not yet a villa. It was a possibility, and it held the promise of the place we had been imagining.",
     img: si("Greenery on the grounds of Villa Modaro", "center", 1200, 1500, "The grounds of Villa Modaro today"),
     img2: si("Trees near the villa", "center", 900, 900),
   },
@@ -82,7 +82,7 @@ export const storyPage = {
   ],
   transformation: {
     title: "Shaped with patience. Made for people",
-    text: "Years of dedication transformed the land into an outhouse-style retreat shaped with passion and built to host life's milestones. Surrounded by nature and clean Himalayan air near Mohand Forest, Villa Modaro makes room for celebration, connection and unhurried time outdoors.",
+    text: "Years of dedication transformed the land into an outhouse-style retreat shaped with passion and built to host life's milestones. Surrounded by nature and clean Himalayan air in Herbertpur, Vikasnagar, Villa Modaro makes room for celebration, connection and unhurried time outdoors.",
     img: si("Villa Modaro today", "center", 1400, 1000, "The villa today"),
     img2: si("Time outdoors at the villa", "center", 900, 1100, "Time outdoors"),
   },
@@ -103,7 +103,7 @@ const ei = (alt, focus = "center", w = 1600, h = 1066, caption) => ({ src: "", a
 export const experiencesPage = {
   meta: {
     title: "Experiences · Villa Modaro",
-    description: "Poolside afternoons, landscaped gardens, pickleball and celebrations: discover the experiences at Villa Modaro, a private retreat along the Balupurâ€“Paonta Sahib Expressway near Mohand Forest.",
+    description: "Poolside afternoons, landscaped gardens, pickleball and celebrations at Villa Modaro, MODARO, Simla Bypass Road, Herbertpur, Vikasnagar, Dehradun, Uttarakhand 248142.",
   },
   // Demo content for the carousel only; replace with verified guest feedback before launch.
   testimonials: [
@@ -171,7 +171,7 @@ const pl = (alt, tone, variant, w = 1600, h = 1066, focus = "center") => ({ src:
 export const celebrationsPage = {
   meta: {
     title: "Celebrations · Villa Modaro",
-    description: "Birthdays, intimate anniversaries and family get-togethers at Villa Modaro, a private retreat with a pool, landscaped gardens and pickleball, along the Balupurâ€“Paonta Sahib Expressway near Mohand Forest.",
+    description: "Birthdays, intimate anniversaries and family get-togethers at Villa Modaro, MODARO, Simla Bypass Road, Herbertpur, Vikasnagar, Dehradun, Uttarakhand 248142.",
   },
   hero: {
     label: "CELEBRATIONS AT MODARO",

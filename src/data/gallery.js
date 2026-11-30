@@ -2,7 +2,7 @@ import { assets } from "./assets.js";
 import { realImages } from "./villaTour.js";
 import { stripFullStops } from "../lib/content.js";
 
-export const properties = [{ id: "villa-modaro", name: "Villa Modaro", description: "A private retreat along the Balupur–Paonta Sahib Expressway, near Mohand Forest.", detailPath: "/the-villa", sortOrder: 1 }];
+export const properties = [{ id: "villa-modaro", name: "Villa Modaro", description: "MODARO, Simla Bypass Road, Herbertpur, Vikasnagar, Dehradun, Uttarakhand 248142.", detailPath: "/the-villa", sortOrder: 1 }];
 export const categories = [
   { id: "architecture", label: "Villa & Architecture", sortOrder: 1 }, { id: "interiors", label: "Interiors", sortOrder: 2 },
   { id: "poolside", label: "Poolside", sortOrder: 3 }, { id: "gardens", label: "Gardens", sortOrder: 4 },
@@ -20,7 +20,7 @@ export const images = realImages().reduce((all, photo, index) => {
   return all;
 }, []);
 export const galleryPage = {
-  meta: { title: "Gallery · Villa Modaro", description: "Explore photographs of Villa Modaro: the villa, interiors, poolside, landscaped gardens and pickleball near Mohand Forest." },
+  meta: { title: "Gallery · Villa Modaro", description: "Explore photographs of Villa Modaro: the villa, interiors, poolside, landscaped gardens and pickleball in Herbertpur, Vikasnagar." },
   hero: { ...assets.entry, focus: "center 56%" }, bookingPath: null,
 };
 

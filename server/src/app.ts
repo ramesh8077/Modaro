@@ -11,6 +11,7 @@ import { createHold, accessBooking, bookingView, saveGuest, cancelBooking } from
 import { createOrder, verifyCallback, simulate, webhook, simulatorEnabled } from './payments.js';
 import { hash, randomToken, checkPassword } from './security.js';
 import { blockDates } from './inventory.js';
+import { sendEnquiry } from './email.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -30,6 +31,34 @@ const limited = rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true }
 const bookingLimit = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true });
 app.use('/api', limited);
 app.get('/health', (_req, res) => res.json({ ok: true, service: 'modaro-booking-api' }));
+
+app.post('/api/enquiries', bookingLimit, json, async (req, res) => {
+  const body = req.body || {};
+  const kind = typeof body.kind === 'string' ? body.kind.trim().slice(0, 50) : '';
+  if (!kind) fail(422, 'VALIDATION_ERROR', 'Enquiry type is required.');
+  const allowed = ['stay', 'celebration', 'general', 'newsletter', 'booking'];
+  if (!allowed.includes(kind.toLowerCase())) fail(422, 'VALIDATION_ERROR', 'Invalid enquiry type.');
+  const email = typeof body.email === 'string' ? body.email.trim() : '';
+  if (kind.toLowerCase() !== 'newsletter' && (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    fail(422, 'VALIDATION_ERROR', 'A valid email address is required.');
+  }
+  if (kind.toLowerCase() === 'newsletter' && !email) fail(422, 'VALIDATION_ERROR', 'A valid email address is required.');
+
+  await sendEnquiry({
+    kind,
+    name: typeof body.name === 'string' ? body.name.trim().slice(0, 100) : undefined,
+    email,
+    phone: typeof body.phone === 'string' ? body.phone.trim().slice(0, 30) : undefined,
+    occasion: typeof body.occasion === 'string' ? body.occasion.trim().slice(0, 100) : undefined,
+    preferredDate: typeof body.preferredDate === 'string' ? body.preferredDate : undefined,
+    checkIn: typeof body.checkIn === 'string' ? body.checkIn : undefined,
+    checkOut: typeof body.checkOut === 'string' ? body.checkOut : undefined,
+    guests: body.guests,
+    property: typeof body.property === 'string' ? body.property.trim().slice(0, 150) : undefined,
+    message: typeof body.message === 'string' ? body.message.trim().slice(0, 3000) : undefined,
+  });
+  res.status(201).json({ ok: true });
+});
 
 const parsed = <T>(schema: { safeParse: (v: unknown) => { success: boolean; data?: T; error?: unknown } }, value: unknown): T => {
   const result = schema.safeParse(value); if (!result.success) throw new ApiError(422, 'VALIDATION_ERROR', 'Please check the highlighted fields.', result.error); return result.data as T;

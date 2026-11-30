@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { site } from "../data/site";
+import { submitEnquiry } from "../services/enquiryService";
 const field = "mt-2 min-h-[52px] w-full border border-ivory/20 bg-white/[0.045] px-4 text-ivory outline-none transition duration-200 placeholder:text-ivory/35 hover:border-ivory/40 focus:border-brass focus:bg-white/[0.08] focus:ring-2 focus:ring-brass/20";
 
 export default function Enquiry({ type, setType, property }) {
@@ -7,17 +8,29 @@ export default function Enquiry({ type, setType, property }) {
   const [err, setErr] = useState({});
   const [summary, setSummary] = useState("");
   const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const x = {};
     if (!v.name.trim()) x.name = "Please enter your name.";
     if (!/^\S+@\S+\.\S+$/.test(v.email)) x.email = "Please enter a valid email address.";
     if (v.phone && !/^[+\d][\d\s()-]{6,}$/.test(v.phone)) x.phone = "Please enter a valid phone number, or leave it blank.";
-    setErr(x); setCopied(false);
+    setErr(x); setCopied(false); setSent(false);
     if (Object.keys(x).length) return setSummary("");
-    setSummary([`Villa Modaro enquiry (${type})`, property && `Property: ${property.name} (${property.id})`, `Name: ${v.name}`, `Email: ${v.email}`, v.phone && `Phone: ${v.phone}`, v.date && `Preferred date: ${v.date}`, v.message && `Message: ${v.message}`].filter(Boolean).join("\n"));
+    const text = [`Villa Modaro enquiry (${type})`, property && `Property: ${property.name} (${property.id})`, `Name: ${v.name}`, `Email: ${v.email}`, v.phone && `Phone: ${v.phone}`, v.date && `Preferred date: ${v.date}`, v.message && `Message: ${v.message}`].filter(Boolean).join("\n");
+    setSummary(text);
+    setBusy(true);
+    try {
+      await submitEnquiry({ kind: type, name: v.name, email: v.email, phone: v.phone, preferredDate: v.date, message: v.message, property: property ? `${property.name} (${property.id})` : "Villa Modaro" });
+      setSent(true);
+    } catch (error) {
+      setErr({ form: error.message });
+    } finally {
+      setBusy(false);
+    }
   };
   const copy = async () => { try { await navigator.clipboard.writeText(summary); setCopied(true); } catch { /* user can select text manually */ } };
   const Err = ({ k }) => err[k] && <p id={`${k}-e`} className="mt-1 text-sm text-brass">{err[k]}</p>;
@@ -47,10 +60,11 @@ export default function Enquiry({ type, setType, property }) {
               {["Stay", "Celebration", "General"].map((o) => <option key={o} className="text-charcoal">{o}</option>)}
             </select></label>
           <label className="block text-sm text-ivory/80 sm:col-span-2">Message <span className="text-ivory/40">(optional)</span><textarea rows={4} placeholder="Tell us what would make this stay special…" className={`${field} min-h-32 resize-y py-3`} value={v.message} onChange={set("message")} /></label>
-          <div className="flex flex-wrap items-center gap-4 border-t border-ivory/15 pt-6 sm:col-span-2"><button className="btn min-h-12 bg-brass px-6 text-charcoal transition hover:bg-ivory">Prepare enquiry summary <span aria-hidden="true" className="ml-2">↗</span></button><span className="text-xs text-ivory/45">No booking is confirmed at this step.</span></div>
+          <div className="flex flex-wrap items-center gap-4 border-t border-ivory/15 pt-6 sm:col-span-2"><button disabled={busy} className="btn min-h-12 bg-brass px-6 text-charcoal transition hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Sending..." : "Send enquiry"} <span aria-hidden="true" className="ml-2">↗</span></button><span className="text-xs text-ivory/45">No booking is confirmed at this step.</span></div>
+          {err.form && <p role="alert" className="text-sm text-brass sm:col-span-2">{err.form}</p>}
           {summary && (
             <div role="status" className="border border-brass/60 p-4 sm:col-span-2">
-              <p className="mb-2 text-sm text-brass">Not sent yet. Copy this summary and send it to the villa.</p>
+              <p className="mb-2 text-sm text-brass">{sent ? "Your enquiry has been sent to MODARO." : "Your enquiry summary is ready."}</p>
               <textarea readOnly rows={6} value={summary} className="w-full bg-transparent text-sm" aria-label="Enquiry summary" />
               <div className="mt-3 flex flex-wrap gap-3">
                 <button type="button" onClick={copy} className="btn border border-ivory/60 hover:bg-ivory hover:text-charcoal">{copied ? "Copied" : "Copy summary"}</button>

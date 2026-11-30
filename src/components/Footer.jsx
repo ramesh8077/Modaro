@@ -8,14 +8,13 @@ const PHONE_LABEL = "+91 93117 44444";
 const PHONE_HREF = "tel:+919311744444";
 const INSTAGRAM = "https://www.instagram.com/modaro__theluxurystay";
 
-// Address yahan ek jagah edit karo. Pura/sahi address mile toh bas ye lines badal do.
 const ADDRESS_LINES = [
-  "Villa Modaro",
-  "Balupur–Paonta Sahib Expressway",
-  "Near Mohand Forest Trail",
-  "Uttarakhand, India",
+  "MODARO",
+  "SIMLA BYPASS ROAD",
+  "HERBERTPUR, Vikasnagar",
+  "Dehradun, Uttarakhand 248142",
 ];
-const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Villa Modaro, Balupur–Paonta Sahib Expressway, Near Mohand Forest")}`;
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("MODARO, SIMLA BYPASS ROAD, HERBERTPUR, Vikasnagar, Dehradun, Uttarakhand 248142")}`;
 
 const EXPLORE = [
   ["Home", "/"],

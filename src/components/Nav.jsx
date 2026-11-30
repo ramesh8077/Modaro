@@ -221,7 +221,7 @@ export default function Nav() {
 
         {/* Mobile menu footer */}
         <div className="absolute bottom-8 left-6 right-6">
-          <p className="kicker-lux text-ivory/40">Near Mohand Forest, Uttarakhand</p>
+          <p className="kicker-lux text-ivory/40">Simla Bypass Road, Herbertpur, Uttarakhand</p>
         </div>
       </dialog>
     </header>

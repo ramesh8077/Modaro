@@ -5,15 +5,15 @@ import Img from "../components/Img";
 const wrap = "mx-auto max-w-[1440px] px-6 lg:px-12";
 
 const points = [
-  { n: "01", title: "Easy To Reach", text: "Balupur–Paonta Sahib Expressway" },
-  { n: "02", title: "Close To Nature", text: "Mohand Forest nearby" },
+  { n: "01", title: "Easy To Reach", text: "Simla Bypass Road" },
+  { n: "02", title: "Close To Nature", text: "Herbertpur, Vikasnagar" },
   { n: "03", title: "Room To Retreat", text: "A peaceful setting set apart" },
 ];
 
 export default function LocationPage() {
   usePageMeta(
     "Location | Villa Modaro",
-    "Find Villa Modaro along the Balupur–Paonta Sahib Expressway, near Mohand Forest."
+    "Find MODARO at Simla Bypass Road, Herbertpur, Vikasnagar, Dehradun, Uttarakhand 248142."
   );
 
   const photo = { ...homeSite.images.villaMain, alt: "Villa Modaro entrance and landscaped grounds" };
@@ -26,13 +26,12 @@ export default function LocationPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/15" aria-hidden="true" />
         <div className={`relative w-full ${wrap} pb-14 lg:pb-20`}>
           <p className="mb-5 inline-block bg-black/60 px-4 py-2 text-sm font-semibold tracking-[0.2em] text-white backdrop-blur-sm [text-shadow:0_1px_8px_rgba(0,0,0,.8)] sm:text-base">
-            <span className="text-brass">BALUPUR–PAONTA SAHIB</span> EXPRESSWAY
-          </p>
+            <span className="text-brass">Simla Bypass Road</span></p>
           <h1 id="location-page-heading" className="max-w-4xl font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[1.02] text-ivory [text-shadow:0_2px_16px_rgba(0,0,0,.5)]">
-            Find your way to Villa Modaro
+            Find your way to Modaro The Luxury Stay
           </h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
-            A secluded stay near Mohand Forest, with an easy road approach.
+            MODARO in Herbertpur, Vikasnagar, with an easy road approach.
           </p>
         </div>
       </section>
@@ -53,7 +52,7 @@ export default function LocationPage() {
                   A quiet place, within reach
                 </p>
                 <p className="mt-2 font-display text-3xl font-semibold leading-tight text-white [text-shadow:0_3px_18px_rgba(0,0,0,.95)] sm:text-4xl lg:text-5xl">
-                  Near Mohand Forest
+                  Herbertpur, Vikasnagar
                 </p>
                 <span aria-hidden="true" className="mt-4 block h-0.5 w-16 bg-brass" />
               </div>
@@ -66,12 +65,12 @@ export default function LocationPage() {
                 Easy to find
               </h2>
               <p className="mt-6 max-w-xl text-base leading-8 text-charcoal/80 sm:text-lg">
-                Villa Modaro sits along the Balupur–Paonta Sahib Expressway, near Mohand Forest. Reach us by road, then settle into a secluded setting for stays, celebrations and time together.
+                MODARO is located on Simla Bypass Road in Herbertpur, Vikasnagar, District Dehradun, Uttarakhand 248142. Reach us by road and settle into a secluded setting for stays, celebrations and time together.
               </p>
 
               <p className="mt-8 text-sm leading-7 tracking-wide text-charcoal/70">
-                <span className="block uppercase tracking-[0.18em]">Balupur–Paonta Sahib Expressway</span>
-                <span className="block uppercase tracking-[0.18em]">Near Mohand Forest Trail</span>
+                <span className="block uppercase tracking-[0.18em]">Simla Bypass Road, Herbertpur</span>
+                <span className="block uppercase tracking-[0.18em]">Vikasnagar, Dehradun, Uttarakhand 248142</span>
               </p>
 
               <a href="#enquiry" className="btn mt-8 inline-flex bg-brass text-charcoal hover:bg-charcoal hover:text-ivory">
