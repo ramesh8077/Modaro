@@ -5,8 +5,7 @@ import { prepareEnquiry, enquirySummary, submitEnquiry } from "../services/enqui
 const field = "mt-1 min-h-[44px] w-full border-b border-charcoal/50 bg-transparent py-2";
 const lab = "text-xs uppercase tracking-[0.2em]";
 
-// Frontend-only enquiry: validates, prepares a payload (ready for a future backend) and shows a copyable summary.
-// It never claims anything was sent or confirmed.
+// Validates and emails the enquiry, then keeps a copyable summary available.
 export default function CelebClosing() {
   const k = c.closing;
   const [v, setV] = useState({ occasion: "", date: "", name: "", email: "", message: "" });

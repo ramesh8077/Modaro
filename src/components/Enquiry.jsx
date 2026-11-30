@@ -46,7 +46,7 @@ export default function Enquiry({ type, setType, property }) {
           <p className="mt-6 max-w-sm leading-7 text-ivory/65">Tell us what you have in mind. Share a few details and we’ll help you shape a stay worth looking forward to.</p>
           <div className="mt-10 flex items-center gap-4 border-t border-ivory/15 pt-6">
             <span className="grid h-11 w-11 place-items-center rounded-full border border-brass/50 text-lg text-brass" aria-hidden="true">✳</span>
-            <p className="max-w-[220px] text-xs leading-5 text-ivory/55">Your details stay in this page until you prepare the enquiry summary.</p>
+            <p className="max-w-[220px] text-xs leading-5 text-ivory/55">Submit the form and your enquiry will be emailed directly to MODARO.</p>
           </div>
         </div>
         <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-6 rounded-none border border-ivory/10 bg-white/[0.035] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] sm:grid-cols-2 sm:p-9 lg:col-span-7 lg:col-start-6 lg:p-11">

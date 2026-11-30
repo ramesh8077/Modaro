@@ -1,8 +1,9 @@
 Options -Indexes
 RewriteEngine On
 
-RewriteRule ^api/enquiries/?$ api/enquiries.php [L]
+RewriteRule ^api/enquiries/?$ api/enquiries.php [L,QSA]
 
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
 RewriteRule ^ index.html [L]
