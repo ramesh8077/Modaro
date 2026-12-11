@@ -130,7 +130,7 @@ export default function Nav() {
             {...greenHover}
             className={`${enquireBtn} min-h-[40px] px-7 text-xs tracking-widest`}
           >
-            Enquire Now
+            Book Now
           </L>
         </div>
 
@@ -214,7 +214,7 @@ export default function Nav() {
               {...greenHover}
               className={`${enquireBtn} w-full py-4 text-xs tracking-widest`}
             >
-              Enquire Now
+              Book Now
             </L>
           </li>
         </ul>

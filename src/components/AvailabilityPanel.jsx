@@ -25,13 +25,27 @@ export default function AvailabilityPanel() {
     if (!v.checkIn || v.checkIn < today) x.checkIn = "Please choose a check-in date that has not passed.";
     if (!v.checkOut || v.checkOut <= v.checkIn) x.checkOut = "Check-out must be after check-in.";
     if (!/^[1-9]\d{0,2}$/.test(v.guests)) x.guests = "Please enter the number of guests.";
-    if (!v.name.trim()) x.name = "Please enter your name.";
-    if (!/^\S+@\S+\.\S+$/.test(v.email)) x.email = "Please enter a valid email address.";
+    if (!booking.searchPath) {
+      if (!v.name.trim()) x.name = "Please enter your name.";
+      if (!/^\S+@\S+\.\S+$/.test(v.email)) x.email = "Please enter a valid email address.";
+    }
     setErr(x); setCopied(false);
     const first = Object.keys(x)[0];
     if (first) { setSummary(""); setTimeout(() => document.getElementById(first)?.focus(), 0); return; }
+    if (booking.searchPath) {
+      const p = new URLSearchParams({
+        checkIn: v.checkIn,
+        checkOut: v.checkOut,
+        adults: v.guests,
+        children: "0",
+        autoCheck: "1",
+        ...(v.name.trim() ? { name: v.name.trim() } : {}),
+        ...(v.email.trim() ? { email: v.email.trim() } : {}),
+        ...(v.phone.trim() ? { phone: v.phone.trim() } : {}),
+      });
+      return nav(`${booking.searchPath}?${p}`);
+    }
     const p = new URLSearchParams({ propertyId: property.id, ...v });
-    if (booking.searchPath) return nav(`${booking.searchPath}?${p}`);
     const text = [`Villa Modaro stay enquiry`, `Property: ${property.name} (${property.id})`, `Name: ${v.name}`, `Email: ${v.email}`, v.phone && `Phone: ${v.phone}`, `Check-in: ${v.checkIn}`, `Check-out: ${v.checkOut}`, `Guests: ${v.guests}`, "(Enquiry only. Availability is not checked or confirmed.)"].filter(Boolean).join("\n");
     setSummary(text); setBusy(true); setSent(false);
     try {
@@ -57,7 +71,7 @@ export default function AvailabilityPanel() {
           <div><label htmlFor="name" className={lab}>Name</label><input {...a("name")} value={v.name} onChange={set("name")} autoComplete="name" className={f} /><E id="name" /></div>
           <div><label htmlFor="email" className={lab}>Email</label><input {...a("email")} type="email" value={v.email} onChange={set("email")} autoComplete="email" className={f} /><E id="email" /></div>
           <div><label htmlFor="phone" className={lab}>Phone (optional)</label><input id="phone" type="tel" value={v.phone} onChange={set("phone")} autoComplete="tel" className={f} /></div>
-          <div className="sm:col-span-3"><button disabled={busy} className="btn min-h-11 justify-center border border-ivory/60 !bg-transparent px-8 text-xs tracking-widest !text-ivory hover:border-brass hover:!bg-transparent hover:!text-brass disabled:opacity-60">{busy ? "Sending..." : "Send Availability Enquiry"}</button></div>
+          <div className="sm:col-span-3"><button disabled={busy} className="btn min-h-11 justify-center border border-ivory/60 !bg-transparent px-8 text-xs tracking-widest !text-ivory hover:border-brass hover:!bg-transparent hover:!text-brass disabled:opacity-60">{busy ? "Checking..." : booking.searchPath ? "Check Availability" : "Send Availability Enquiry"}</button></div>
           {err.form && <p role="alert" className="text-sm text-[#d8ba78] sm:col-span-3">{err.form}</p>}
           {summary && (
             <div role="status" className="border border-ivory/30 p-4 sm:col-span-3">

@@ -34,7 +34,7 @@ export const property = {
   amenities: ["Plunge Pool", "Pickleball Court", "Live Bar", "Bonfire Lawn", "Parking", "Wi-Fi", "Kitchen & Refrigerator", "Security", "CCTV", "B&B Features", "Clean And Hygienic Setup", "Housekeeping"],
 };
 
-export const booking = { searchPath: null };
+export const booking = { searchPath: "/booking" };
 
 export const CATEGORIES = {
   exterior: { label: "Villa & Exterior", tone: "forest", variant: "frame" },

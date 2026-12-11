@@ -1,3 +1,5 @@
+import { razorpayLogo } from "../assets/razorpayLogo";
+
 /**
  * Opens the Razorpay Standard Checkout modal and resolves with the outcome.
  * Only uses the public VITE_RAZORPAY_KEY_ID (never the key secret).
@@ -9,6 +11,7 @@ export function openRazorpayCheckout({
   currency = "INR",
   name = "Villa Modaro",
   description = "Villa Modaro Stay Booking",
+  image = razorpayLogo,
   prefill = {},
   notes = {},
 }) {
@@ -30,6 +33,7 @@ export function openRazorpayCheckout({
       currency,
       name,
       description,
+      image,
       order_id: orderId,
       prefill,
       notes,

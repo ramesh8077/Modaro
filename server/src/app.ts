@@ -3,12 +3,14 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import mongoose from 'mongoose';
 import { config, ApiError, fail } from './config.js';
 import { Property, Reservation, Unit, Pricing, Audit, Admin, Session, RateOverride } from './models.js';
 import { searchSchema, holdSchema, guestSchema, propertySchema, unitSchema, pricingSchema, overrideSchema } from './validation.js';
 import { availability, price } from './pricing.js';
 import { createHold, accessBooking, bookingView, saveGuest, cancelBooking } from './reservations.js';
 import { createOrder, createStandaloneOrder, verifyCallback, verifyStandalonePayment, simulate, webhook, simulatorEnabled } from './payments.js';
+import { localAvailability, localCreateHold, localCreateOrder, localGetBooking, localProperties, localSaveGuest, localVerifyPayment } from './localBookings.js';
 import { hash, randomToken, checkPassword } from './security.js';
 import { blockDates } from './inventory.js';
 import { sendEnquiry } from './email.js';
@@ -65,27 +67,50 @@ const parsed = <T>(schema: { safeParse: (v: unknown) => { success: boolean; data
 };
 const requestKey = (req: Request) => { const key = req.header('Idempotency-Key'); if (!key || !/^[A-Za-z0-9._:-]{16,100}$/.test(key)) fail(400, 'IDEMPOTENCY_REQUIRED', 'A unique Idempotency-Key is required.'); return key; };
 const guestId = (req: Request) => String(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id);
-const guestAuth = async (req: Request) => accessBooking(guestId(req), req.header('X-Booking-Token') || '');
+const dbReady = () => mongoose.connection.readyState === 1;
+const bookingToken = (req: Request) => req.header('X-Booking-Token') || '';
+const guestAuth = async (req: Request) => accessBooking(guestId(req), bookingToken(req));
 
 app.get('/api/properties', async (_req, res) => {
+  if (!dbReady()) return res.json(localProperties());
   const properties = await Property.find({ status: { $in: config.demo ? ['PUBLISHED', 'DEMO'] : ['PUBLISHED'] }, verified: true, isDemo: config.demo ? { $in: [false, true] } : false }).select('name slug location amenities photos policies timezone currency').lean();
   res.json({ properties });
 });
 app.get('/api/availability', async (req, res) => {
-  const input = parsed(searchSchema, req.query); res.json(await availability(input));
+  const input = parsed(searchSchema, req.query);
+  if (!dbReady()) return res.json(localAvailability(input));
+  res.json(await availability(input));
 });
 app.post('/api/quotes', bookingLimit, json, async (req, res) => {
   const input = parsed(searchSchema.extend({ unitId: (await import('zod')).z.string().regex(/^[a-f\d]{24}$/i) }), req.body);
   const result = await price(input); res.json({ property: result.property, unit: result.unit, quote: result.quote });
 });
 app.post('/api/holds', bookingLimit, json, async (req, res) => {
-  const input = parsed(holdSchema, req.body); const result = await createHold(input, requestKey(req));
+  const input = parsed(holdSchema, req.body);
+  if (!dbReady()) return res.status(201).json(localCreateHold(input, requestKey(req)));
+  const result = await createHold(input, requestKey(req));
   res.status(201).json({ reservation: bookingView(result.reservation), token: result.token });
 });
-app.get('/api/bookings/:id', async (req, res) => res.json({ reservation: bookingView(await guestAuth(req)) }));
-app.post('/api/bookings/:id/guest', bookingLimit, json, async (req, res) => { await guestAuth(req); res.json({ reservation: await saveGuest(guestId(req), parsed(guestSchema, req.body)) }); });
-app.post('/api/bookings/:id/order', bookingLimit, async (req, res) => { await guestAuth(req); res.json(await createOrder(guestId(req))); });
-app.post('/api/bookings/:id/verify-payment', bookingLimit, json, async (req, res) => { await guestAuth(req); res.json({ reservation: await verifyCallback(guestId(req), req.body) }); });
+app.get('/api/bookings/:id', async (req, res) => {
+  if (!dbReady()) return res.json({ reservation: localGetBooking(guestId(req), bookingToken(req)) });
+  res.json({ reservation: bookingView(await guestAuth(req)) });
+});
+app.post('/api/bookings/:id/guest', bookingLimit, json, async (req, res) => {
+  const guestInput = parsed(guestSchema, req.body);
+  if (!dbReady()) return res.json({ reservation: localSaveGuest(guestId(req), bookingToken(req), guestInput) });
+  await guestAuth(req);
+  res.json({ reservation: await saveGuest(guestId(req), guestInput) });
+});
+app.post('/api/bookings/:id/order', bookingLimit, async (req, res) => {
+  if (!dbReady()) return res.json(await localCreateOrder(guestId(req), bookingToken(req)));
+  await guestAuth(req);
+  res.json(await createOrder(guestId(req)));
+});
+app.post('/api/bookings/:id/verify-payment', bookingLimit, json, async (req, res) => {
+  if (!dbReady()) return res.json({ reservation: localVerifyPayment(guestId(req), bookingToken(req), req.body || {}) });
+  await guestAuth(req);
+  res.json({ reservation: await verifyCallback(guestId(req), req.body) });
+});
 app.post('/api/bookings/:id/simulate-payment', bookingLimit, json, async (req, res) => { if (!simulatorEnabled()) fail(404, 'NOT_FOUND', 'Not found'); await guestAuth(req); res.json({ reservation: await simulate(guestId(req), req.body.outcome === 'success' ? 'success' : req.body.outcome === 'failed' ? 'failed' : 'cancelled') }); });
 app.post('/api/bookings/:id/cancel', bookingLimit, async (req, res) => { await guestAuth(req); res.json({ reservation: await cancelBooking(guestId(req)) }); });
 
