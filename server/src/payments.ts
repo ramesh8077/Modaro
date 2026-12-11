@@ -1,10 +1,72 @@
+import Razorpay from 'razorpay';
 import { Payment, Reservation } from './models.js';
-import { config, fail } from './config.js';
+import { ApiError, config, fail } from './config.js';
 import { equal, signature } from './security.js';
 import { transaction, lockUnit } from './inventory.js';
 import { settlePayment } from './reservations.js';
 
 export const simulatorEnabled = () => !config.production && !config.razorKey && config.demo;
+
+function getRazorpayClient() {
+  if (!config.razorKey || !config.razorSecret) {
+    fail(401, 'RAZORPAY_AUTH_FAILED', 'Razorpay credentials are not configured.');
+  }
+  return new Razorpay({ key_id: config.razorKey, key_secret: config.razorSecret });
+}
+
+export function verifyRazorpaySignature(orderId: string, paymentId: string, razorpaySignature: string) {
+  if (!config.razorSecret) fail(401, 'RAZORPAY_AUTH_FAILED', 'Razorpay credentials are not configured.');
+  const expected = signature(`${orderId}|${paymentId}`, config.razorSecret);
+  return equal(expected, razorpaySignature);
+}
+
+export async function createStandaloneOrder(input: { amount?: unknown; currency?: unknown; receipt?: unknown }) {
+  const amount = typeof input.amount === 'number' ? input.amount : Number(input.amount);
+  if (!Number.isSafeInteger(amount) || amount < 100) {
+    fail(400, 'INVALID_AMOUNT', 'Amount must be an integer of at least 100 paise.');
+  }
+  const currency = input.currency === undefined ? 'INR' : typeof input.currency === 'string' ? input.currency.trim().toUpperCase() : '';
+  if (!/^[A-Z]{3}$/.test(currency)) {
+    fail(400, 'INVALID_CURRENCY', 'Currency must be a valid 3-letter ISO code.');
+  }
+  if (input.receipt !== undefined && typeof input.receipt !== 'string') {
+    fail(400, 'INVALID_RECEIPT', 'Receipt must be a string.');
+  }
+  const receipt = typeof input.receipt === 'string' && input.receipt.trim()
+    ? input.receipt.trim().slice(0, 40)
+    : `modaro_${Date.now()}`;
+
+  const client = getRazorpayClient();
+  try {
+    const order = await client.orders.create({ amount, currency, receipt });
+    return { order_id: order.id, amount: Number(order.amount), currency: order.currency };
+  } catch (error: any) {
+    if (error instanceof ApiError) throw error;
+    const statusCode = error?.statusCode;
+    const description = String(error?.error?.description || error?.message || '');
+    if (statusCode === 401 || /auth/i.test(description)) {
+      fail(401, 'RAZORPAY_AUTH_FAILED', 'Razorpay authentication failed.');
+    }
+    fail(500, 'RAZORPAY_ORDER_FAILED', 'Unable to create Razorpay order.');
+  }
+}
+
+export function verifyStandalonePayment(input: {
+  razorpay_order_id?: unknown;
+  razorpay_payment_id?: unknown;
+  razorpay_signature?: unknown;
+}) {
+  const orderId = typeof input.razorpay_order_id === 'string' ? input.razorpay_order_id.trim() : '';
+  const paymentId = typeof input.razorpay_payment_id === 'string' ? input.razorpay_payment_id.trim() : '';
+  const razorpaySignature = typeof input.razorpay_signature === 'string' ? input.razorpay_signature.trim() : '';
+  if (!orderId || !paymentId || !razorpaySignature) {
+    fail(400, 'MISSING_FIELDS', 'razorpay_order_id, razorpay_payment_id, and razorpay_signature are required.');
+  }
+  if (!verifyRazorpaySignature(orderId, paymentId, razorpaySignature)) {
+    fail(400, 'SIGNATURE_INVALID', 'Payment signature verification failed.');
+  }
+  return { ok: true, verified: true, order_id: orderId, payment_id: paymentId };
+}
 export async function razor(path: string, method = 'GET', body?: unknown) {
   if (!config.razorKey || !config.razorSecret) fail(503, 'PAYMENT_NOT_CONFIGURED', 'Test payment credentials are not configured.');
   const response = await fetch('https://api.razorpay.com/v1' + path, {
@@ -49,7 +111,7 @@ export async function createOrder(id: string) {
 }
 export async function verifyCallback(id: string, input: { paymentId: string; orderId: string; signature: string }) {
   const payment = await Payment.findOne({ reservationId: id });
-  if (!payment || payment.provider !== 'RAZORPAY_TEST' || payment.orderId !== input.orderId || !equal(signature(payment.orderId + '|' + input.paymentId, config.razorSecret), input.signature)) fail(400, 'SIGNATURE_INVALID', 'Payment verification failed.');
+  if (!payment || payment.provider !== 'RAZORPAY_TEST' || payment.orderId !== input.orderId || !verifyRazorpaySignature(payment.orderId, input.paymentId, input.signature)) fail(400, 'SIGNATURE_INVALID', 'Payment verification failed.');
   const entity = await razor('/payments/' + encodeURIComponent(input.paymentId));
   return settlePayment(payment.orderId, entity);
 }

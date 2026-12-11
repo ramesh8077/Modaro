@@ -20,5 +20,8 @@ export const bookingApi = {
   booking: (id, token) => request(`${API}/bookings/${id}`, { headers: { "X-Booking-Token": token } }),
   guest: (id, token, payload) => request(`${API}/bookings/${id}/guest`, { method: "POST", headers: { "Content-Type": "application/json", "X-Booking-Token": token }, body: JSON.stringify(payload) }),
   order: (id, token) => request(`${API}/bookings/${id}/order`, { method: "POST", headers: { "Content-Type": "application/json", "X-Booking-Token": token } }),
+  verifyPayment: (id, token, payload) => request(`${API}/bookings/${id}/verify-payment`, { method: "POST", headers: { "Content-Type": "application/json", "X-Booking-Token": token }, body: JSON.stringify(payload) }),
   simulate: (id, token, outcome) => request(`${API}/bookings/${id}/simulate-payment`, { method: "POST", headers: { "Content-Type": "application/json", "X-Booking-Token": token }, body: JSON.stringify({ outcome }) }),
+  createOrder: (payload) => request(`${API}/create-order`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }),
+  verifyStandalonePayment: (payload) => request(`${API}/verify-payment`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }),
 };

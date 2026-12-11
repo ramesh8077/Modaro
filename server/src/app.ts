@@ -8,7 +8,7 @@ import { Property, Reservation, Unit, Pricing, Audit, Admin, Session, RateOverri
 import { searchSchema, holdSchema, guestSchema, propertySchema, unitSchema, pricingSchema, overrideSchema } from './validation.js';
 import { availability, price } from './pricing.js';
 import { createHold, accessBooking, bookingView, saveGuest, cancelBooking } from './reservations.js';
-import { createOrder, verifyCallback, simulate, webhook, simulatorEnabled } from './payments.js';
+import { createOrder, createStandaloneOrder, verifyCallback, verifyStandalonePayment, simulate, webhook, simulatorEnabled } from './payments.js';
 import { hash, randomToken, checkPassword } from './security.js';
 import { blockDates } from './inventory.js';
 import { sendEnquiry } from './email.js';
@@ -88,6 +88,13 @@ app.post('/api/bookings/:id/order', bookingLimit, async (req, res) => { await gu
 app.post('/api/bookings/:id/verify-payment', bookingLimit, json, async (req, res) => { await guestAuth(req); res.json({ reservation: await verifyCallback(guestId(req), req.body) }); });
 app.post('/api/bookings/:id/simulate-payment', bookingLimit, json, async (req, res) => { if (!simulatorEnabled()) fail(404, 'NOT_FOUND', 'Not found'); await guestAuth(req); res.json({ reservation: await simulate(guestId(req), req.body.outcome === 'success' ? 'success' : req.body.outcome === 'failed' ? 'failed' : 'cancelled') }); });
 app.post('/api/bookings/:id/cancel', bookingLimit, async (req, res) => { await guestAuth(req); res.json({ reservation: await cancelBooking(guestId(req)) }); });
+
+app.post('/api/create-order', bookingLimit, json, async (req, res) => {
+  res.json(await createStandaloneOrder(req.body || {}));
+});
+app.post('/api/verify-payment', bookingLimit, json, async (req, res) => {
+  res.json(verifyStandalonePayment(req.body || {}));
+});
 
 // Razorpay requires the raw request bytes for HMAC validation.
 app.post('/api/payments/webhook', express.raw({ type: 'application/json', limit: '256kb' }), async (req, res) => { await webhook(req.body as Buffer, req.header('X-Razorpay-Signature') || ''); res.json({ ok: true }); });
